@@ -3,6 +3,11 @@ target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+.mvn*
+
+##.DS_Store files are hidden, hidden files on macOS that store custom
+##attributes for a folder, such as icon positions, view options, and other metadata.
+*.DS_Store
 
 ### STS ###
 .apt_generated

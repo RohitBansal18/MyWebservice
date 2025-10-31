@@ -32,7 +32,7 @@ public class MockControllerTests {
                 // Then the response should have a 200 OK status
                 .andExpect(status().isOk())
                 // And the status message should be correct
-                .andExpect(jsonPath("$.status").value("200 OK"))
+                .andExpect(jsonPath("$.status").value("200"))
                 // And the body should match the expected values
                 // The name is converted to uppercase and the key is "name"
                 .andExpect(jsonPath("$.responseBody.name").value("ROHIT BANSAL"))

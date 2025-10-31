@@ -4,7 +4,7 @@ import java.util.LinkedList;
 import java.util.Arrays;
 
 public class LinkedListExample<E> {
-    private LinkedList<E> list = new LinkedList<>();
+    private final LinkedList<E> list = new LinkedList<>();
 
     public void push(E item) {
         list.addFirst(item);

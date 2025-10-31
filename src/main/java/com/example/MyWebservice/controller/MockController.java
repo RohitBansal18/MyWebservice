@@ -5,7 +5,9 @@ import com.example.MyWebservice.dto.request.MockRequest;
 import com.example.MyWebservice.dto.response.FrontEndResponse;
 import com.example.MyWebservice.dto.response.MockResponse;
 import com.example.MyWebservice.service.PythonService;
+import com.example.MyWebservice.util.CreateLargeFile;
 import com.example.MyWebservice.util.LinkedListExample;
+import com.sun.tools.jconsole.JConsoleContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +22,7 @@ import jakarta.validation.Valid;
 import java.util.*;
 
 import com.example.MyWebservice.repository.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.sql.Array;
 
@@ -157,13 +160,13 @@ public class MockController {
         }
     }
 
-    @GetMapping("/getUser/{id}")
-    public ResponseEntity<Map<String, Object>> fetchUser(@PathVariable Long id) {
+    @GetMapping("/getUser/{id}/{name}")
+    public ResponseEntity<Map<String, Object>> fetchUser(@PathVariable Long id, @PathVariable String name) {
 
-        System.out.println("Passed Customer id :" + id);
+        System.out.println("Passed Customer id :" + id + "," + name);
         Map<String, Object> userDetails = new HashMap<>();
         userDetails.put("Id", id);
-        userDetails.put("Name", "John Doe");
+        userDetails.put("Name", name);
 
         return ResponseEntity.ok(userDetails);
     }
@@ -188,4 +191,19 @@ public class MockController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @PostMapping("/uploadFiles")
+    public String handleFileUpload(@RequestParam("file") MultipartFile file) {
+        logger.info(file.getOriginalFilename());
+        if (file.isEmpty()){
+            return ("File is empty");
+        }
+        try {
+            String fileName = file.getOriginalFilename();
+            System.out.println("Received file :"+fileName);
+            CreateLargeFile createLargeFile = new CreateLargeFile(file.getOriginalFilename(), 500);
+            return "File uploaded successfully: " + fileName + " (" + file.getSize() + " bytes)";
+        } catch (Exception e) {
+            return "Failed to upload file" + e.getMessage();
+        }
+    }
 }
