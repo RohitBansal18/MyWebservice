@@ -8,6 +8,8 @@ target/
 ##.DS_Store files are hidden, hidden files on macOS that store custom
 ##attributes for a folder, such as icon positions, view options, and other metadata.
 *.DS_Store
+src/.DS_Store
+.DS_Store
 
 ### STS ###
 .apt_generated
@@ -36,3 +38,16 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Application Configuration
+##########################
+# Prevents sensitive local configuration from being committed
+application.properties
+application.yml
+application-local.properties
+application-dev.yml
+
+# Other common security files
+.env
+*.key
+*.pem
