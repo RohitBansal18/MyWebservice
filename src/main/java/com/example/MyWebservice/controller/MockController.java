@@ -5,7 +5,7 @@ import com.example.MyWebservice.dto.request.MockRequest;
 import com.example.MyWebservice.dto.response.FrontEndResponse;
 import com.example.MyWebservice.dto.response.MockResponse;
 import com.example.MyWebservice.service.PythonService;
-import com.example.MyWebservice.util.CreateLargeFile;
+import com.example.MyWebservice.util.HandleLargeFile;
 import com.example.MyWebservice.util.LinkedListExample;
 import com.sun.tools.jconsole.JConsoleContext;
 import org.slf4j.Logger;
@@ -200,7 +200,7 @@ public class MockController {
         try {
             String fileName = file.getOriginalFilename();
             System.out.println("Received file :"+fileName);
-            CreateLargeFile createLargeFile = new CreateLargeFile(file.getOriginalFilename(), 500);
+            HandleLargeFile createLargeFile = new HandleLargeFile(file.getOriginalFilename(), 500);
             return "File uploaded successfully: " + fileName + " (" + file.getSize() + " bytes)";
         } catch (Exception e) {
             return "Failed to upload file" + e.getMessage();
